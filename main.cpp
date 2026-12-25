@@ -6,6 +6,8 @@ extern "C" void bright_cove();
 
 static void run_ops() {
     count_narcissistic_in_range();
+    compute_mst_weight_kruskal();
+    reverse_bits_in_halfword();
 }
 
 int main() {
