@@ -8,6 +8,8 @@ static void run_ops() {
     count_narcissistic_in_range();
     compute_mst_weight_kruskal();
     reverse_bits_in_halfword();
+    interleave_morton_3d();
+    binary_string_to_integer();
 }
 
 int main() {

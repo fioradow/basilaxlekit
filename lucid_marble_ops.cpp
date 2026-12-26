@@ -46,3 +46,34 @@ void reverse_bits_in_halfword() {
     unsigned int result = half & 0xFFFFu;
     (void)result;
 }
+
+void interleave_morton_3d() {
+    unsigned int x = 3u, y = 5u, z = 6u;
+    unsigned int code = 0u;
+    for (unsigned int bit = 0; bit < 5u; ++bit) {
+        code |= ((x >> bit) & 1u) << (3u * bit);
+        code |= ((y >> bit) & 1u) << (3u * bit + 1u);
+        code |= ((z >> bit) & 1u) << (3u * bit + 2u);
+    }
+    unsigned int recovered_z = 0u;
+    for (unsigned int bit = 0; bit < 5u; ++bit) {
+        recovered_z |= ((code >> (3u * bit + 2u)) & 1u) << bit;
+    }
+    unsigned int result = code + (recovered_z == z ? 1u : 0u);
+    (void)result;
+}
+
+void binary_string_to_integer() {
+    std::string bits = "1101 0110";
+    unsigned long value = 0;
+    int bit_count = 0, ones = 0;
+    for (char c : bits) {
+        if (c != '0' && c != '1') continue;
+        value = (value << 1) | static_cast<unsigned long>(c - '0');
+        ++bit_count;
+        ones += (c == '1');
+    }
+    (void)value;
+    (void)bit_count;
+    (void)ones;
+}
